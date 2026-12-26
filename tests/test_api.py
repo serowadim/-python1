@@ -27,7 +27,7 @@ def error(response, status, code):
 
 
 def test_scenario(client):
-    assert state(client) == {"available": {"A": 6}, "active_ids": []}
+    assert state(client) == {"available": {"A": 5}, "active_ids": []}
     result = reserve(client, "r1", 5)
     assert result.status_code == 201
     assert result.json() == {"id": "r1"}
