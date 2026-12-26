@@ -1,4 +1,4 @@
-# Вариант 1. Последняя коробка
+# Вариант 1
 
 На складе 5 единиц товара A. Резерв уменьшает остаток, отмена возвращает товар. После отмены ID занят, а после отказа его можно использовать снова.
 
@@ -30,3 +30,10 @@ python -m uvicorn app:app
 | DELETE /reservations/r1 | — | 204 без тела |
 | POST /reservations | {"id":"r2","sku":"A","quantity":1} | 201 {"id":"r2"} |
 | GET /state | — | 200 {"available":{"A":4},"active_ids":["r2"]} |
+
+## GitHub Actions
+
+При изменении ожидаемого остатка с 5 на 6 тест завершился с ошибкой
+
+- [Проверка с ошибкой](https://github.com/serowadim/-python1/actions/runs/51905085651/job/160477222574?pr=1)
+- [Проверка после исправления](https://github.com/serowadim/-python1/actions/runs/51905368897/job/160478111987?pr=1)
